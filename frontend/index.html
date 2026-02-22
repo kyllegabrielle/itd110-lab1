@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudentDB — ITD110</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>StudentDB</span>
+      </div>
+      <div class="header-meta">ITD110 — NoSQL Lab #1</div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- FORM PANEL -->
+    <section class="panel form-panel">
+      <div class="panel-label">01 / ADD RECORD</div>
+      <h2 id="form-title">New Student</h2>
+
+      <form id="student-form">
+        <input type="hidden" id="student-id" />
+
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="e.g. Juan Dela Cruz" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="e.g. juan@email.com" required />
+        </div>
+
+        <div class="field">
+          <label for="course">Course</label>
+          <input type="text" id="course" placeholder="e.g. BSIT" required />
+        </div>
+
+        <div class="field">
+          <label for="allowance">Allowance (₱)</label>
+          <input type="number" id="allowance" placeholder="e.g. 500" min="0" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn-primary">
+            <span>Add Student</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" id="cancel-btn" class="btn-ghost hidden">Cancel</button>
+        </div>
+      </form>
+
+      <!-- STATUS TOAST -->
+      <div id="toast" class="toast hidden"></div>
+    </section>
+
+    <!-- TABLE PANEL -->
+    <section class="panel table-panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-label">02 / RECORDS</div>
+          <h2>All Students <span id="count-badge" class="badge">0</span></h2>
+        </div>
+        <button id="refresh-btn" class="btn-icon" title="Refresh">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="students-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Allowance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-body">
+            <tr id="empty-row">
+              <td colspan="6" class="empty-state">
+                <div class="empty-inner">
+                  <div class="empty-icon">◎</div>
+                  <p>No students yet. Add one!</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-icon">⚠</div>
+      <h3>Delete Student?</h3>
+      <p>This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="confirm-delete" class="btn-danger">Yes, Delete</button>
+        <button id="cancel-delete" class="btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
